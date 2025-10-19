@@ -1,0 +1,25 @@
+@model BugReportingSystem_Montano.Models.BugReport
+@using BugReportingSystem_Montano.Models
+@{
+    ViewData["Title"] = "Edit Bug";
+}
+
+<h1>Edit Bug</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label asp-for="Status"></label>
+        <select asp-for="Status" class="form-control" asp-items="Html.GetEnumSelectList<BugStatus>()"></select>
+    </div>
+    <div class="form-group">
+        <label asp-for="AdminComment"></label>
+        <textarea asp-for="AdminComment" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
